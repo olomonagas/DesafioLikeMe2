@@ -2,7 +2,6 @@ import { useState } from "react";
 import PropTypes from "prop-types";
 
 const PostsForm = ({ addPost }) => {
-
   const [titulo, setTitulo] = useState("");
   const [img, setImg] = useState("");
   const [descripcion, setDescripcion] = useState("");
@@ -25,11 +24,9 @@ const PostsForm = ({ addPost }) => {
 
   return (
     <div className="card p-3 bg-primary text-white">
-
       <h5>Agregar post</h5>
 
       <form onSubmit={handleSubmit}>
-
         <input
           className="form-control mb-2"
           placeholder="Titulo"
@@ -54,9 +51,7 @@ const PostsForm = ({ addPost }) => {
         <button type="submit" className="btn btn-light w-100">
           Agregar
         </button>
-
       </form>
-
     </div>
   );
 };

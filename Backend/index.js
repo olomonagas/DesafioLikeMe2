@@ -2,9 +2,9 @@ import express from "express";
 import bodyParser from "body-parser";
 import cors from "cors";
 import pool from "./database/db.js"; // Forma de importar el pool en ES Modules
-
 //const pool = require("./database/db.js"). Forma de importar el pool en CommonJS
 
+// Creamos la aplicación de Express para manejar las rutas y peticiones GET POST PUT DELETE
 const app = express();
 
 // Middleware para parsear el cuerpo de las peticiones
@@ -70,15 +70,12 @@ app.put('/posts/:id', async (req, res) => {
   try {
     const { id } = req.params;
     const { titulo, img, descripcion, likes } = req.body;
-    let consulta = `
-    UPDATE posts 
-    SET titulo = COALESCE($1, titulo),
-    img = COALESCE($2, img),
-    descripcion = COALESCE($3, descripcion),
-    likes = COALESCE($4, likes)
-    WHERE id = $5
-    `;
-    //let consulta = "UPDATE posts SET titulo = $1, img = $2, descripcion = $3, likes = $4 WHERE id = $5";
+    let consulta = ` UPDATE posts 
+      SET titulo = COALESCE($1, titulo),
+      img = COALESCE($2, img),
+      descripcion = COALESCE($3, descripcion),
+      likes = COALESCE($4, likes)
+      WHERE id = $5 `;
     let values = [titulo, img, descripcion, likes, id];
     const result = await pool.query(consulta, values);
     res.send("Post actualizado exitosamente");
@@ -107,4 +104,3 @@ app.delete('/posts/:id', async (req, res) => {
     });
   }
 });
-

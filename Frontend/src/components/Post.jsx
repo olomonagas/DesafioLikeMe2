@@ -2,9 +2,7 @@ import PropTypes from "prop-types";
 
 const Post = ({ post, deletePost, likePost, editPost }) => {
   return (
-
     <div className="d-flex align-items-center border-bottom py-2">
-
       {/* imagen */}
       <img
         src={post.img}
@@ -14,14 +12,12 @@ const Post = ({ post, deletePost, likePost, editPost }) => {
           height: "60px",
           objectFit: "cover",
           marginRight: "15px",
-          borderRadius: "4px"
+          borderRadius: "4px",
         }}
       />
 
       {/* titulo */}
-      <div className="flex-grow-1">
-        {post.titulo}
-      </div>
+      <div className="flex-grow-1">{post.titulo}</div>
 
       {/* likes */}
       <div
@@ -46,9 +42,7 @@ const Post = ({ post, deletePost, likePost, editPost }) => {
       >
         ❌
       </span>
-
     </div>
-
   );
 };
 
@@ -56,7 +50,7 @@ Post.propTypes = {
   post: PropTypes.object.isRequired,
   deletePost: PropTypes.func.isRequired,
   likePost: PropTypes.func.isRequired,
-  editPost: PropTypes.func.isRequired
+  editPost: PropTypes.func.isRequired,
 };
 
 export default Post;
